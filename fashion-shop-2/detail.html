@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết sản phẩm | BOO Official Store</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/data/store-data.js" defer></script>
+  <script src="assets/js/core/helpers.js" defer></script>
+  <script src="assets/js/core/storage.js" defer></script>
+  <script src="assets/js/core/renderers.js" defer></script>
+  <script src="assets/js/core/shared.js" defer></script>
+  <script src="assets/js/pages/home.js" defer></script>
+  <script src="assets/js/pages/category.js" defer></script>
+  <script src="assets/js/pages/detail.js" defer></script>
+  <script src="assets/js/pages/cart.js" defer></script>
+  <script src="assets/js/pages/checkout.js" defer></script>
+  <script src="assets/js/pages/chat.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body data-page="detail">
+  <div class="top-bar">
+    <div class="top-info">
+      <a href="tel:0338271324">☎ 0338271324</a>
+      <a href="mailto:2024060532@dntu.edu.vn">✉ 2024060532@dntu.edu.vn</a>
+      <span>📍 TP. Biên Hòa</span>
+    </div>
+    <div class="top-info right">
+      <span>₫ VND</span>
+      <span>👤 Tài khoản</span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="logo">
+      <a href="index.html">BOO<span>.</span></a>
+    </div>
+
+    <form class="search-form" action="category.html">
+      <select name="group" aria-label="Chọn danh mục">
+        <option value="all">Tất cả</option>
+        <option value="nu">Đồ nữ</option>
+        <option value="nam">Đồ nam</option>
+        <option value="doi">Đồ đôi</option>
+      </select>
+      <input type="search" name="search" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm">
+      <button type="submit">Tìm kiếm</button>
+    </form>
+
+    <div class="header-icons">
+      <a class="icon-box" href="category.html?view=favorites">
+        <span class="icon-symbol">♡</span>
+        <span class="icon-count" data-favorite-count>0</span>
+        <span class="icon-text">Yêu thích</span>
+      </a>
+      <a class="icon-box" href="gio-hang.html">
+        <span class="icon-symbol">🛒</span>
+        <span class="icon-count" data-cart-count>0</span>
+        <span class="icon-text">Giỏ hàng</span>
+      </a>
+    </div>
+  </header>
+
+  <nav class="navigation">
+    <a href="index.html">Trang Chủ</a>
+    <a href="category.html?group=nu">Đồ Nữ</a>
+    <a href="category.html?group=nam">Đồ Nam</a>
+    <a href="category.html?group=doi">Đồ Đôi</a>
+    <a href="index.html#about-section">About</a>
+    <a href="index.html#faq-section">FAQ</a>
+    <a href="index.html#contact-section">Contact</a>
+  </nav>
+
+  <main class="container-body">
+    <section id="detailPage"></section>
+    <section class="info-section">
+      <div class="section-head">
+        <div>
+          <p class="section-tag">SẢN PHẨM LIÊN QUAN</p>
+          <h2>Gợi ý thêm cho bạn</h2>
+        </div>
+      </div>
+      <div id="relatedProducts" class="product-grid"></div>
+    </section>
+  </main>
+</body>
+</html>

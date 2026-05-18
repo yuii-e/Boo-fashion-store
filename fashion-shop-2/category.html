@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Danh mục sản phẩm | BOO Official Store</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script src="assets/js/data/store-data.js" defer></script>
+    <script src="assets/js/core/helpers.js" defer></script>
+    <script src="assets/js/core/storage.js" defer></script>
+    <script src="assets/js/core/renderers.js" defer></script>
+    <script src="assets/js/core/shared.js" defer></script>
+    <script src="assets/js/pages/home.js" defer></script>
+    <script src="assets/js/pages/category.js" defer></script>
+    <script src="assets/js/pages/detail.js" defer></script>
+    <script src="assets/js/pages/cart.js" defer></script>
+    <script src="assets/js/pages/checkout.js" defer></script>
+    <script src="assets/js/pages/chat.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body data-page="category">
+    <div class="top-bar">
+      <div class="top-info">
+        <a href="tel:0338271324">☎ 0338271324</a>
+        <a href="mailto:2024060532@dntu.edu.vn">✉ 2024060532@dntu.edu.vn</a>
+        <span>📍 TP. Biên Hòa</span>
+      </div>
+      <div class="top-info right">
+        <span>₫ VND</span>
+        <span>👤 Tài khoản</span>
+      </div>
+    </div>
+
+    <header class="header">
+      <div class="logo">
+        <a href="index.html">BOO<span>.</span></a>
+      </div>
+
+      <form class="search-form" action="category.html">
+        <select name="group" aria-label="Chọn danh mục">
+          <option value="all">Tất cả</option>
+          <option value="nu">Đồ nữ</option>
+          <option value="nam">Đồ nam</option>
+          <option value="doi">Đồ đôi</option>
+        </select>
+        <input
+          type="search"
+          name="search"
+          placeholder="Tìm sản phẩm..."
+          aria-label="Tìm sản phẩm"
+        />
+        <button type="submit">Tìm kiếm</button>
+      </form>
+
+      <div class="header-icons">
+        <a class="icon-box" href="category.html?view=favorites">
+          <span class="icon-symbol">♡</span>
+          <span class="icon-count" data-favorite-count>0</span>
+          <span class="icon-text">Yêu thích</span>
+        </a>
+        <a class="icon-box" href="gio-hang.html">
+          <span class="icon-symbol">🛒</span>
+          <span class="icon-count" data-cart-count>0</span>
+          <span class="icon-text">Giỏ hàng</span>
+        </a>
+      </div>
+    </header>
+
+    <nav class="navigation">
+      <a href="index.html">Trang Chủ</a>
+      <a href="category.html?group=nu">Đồ Nữ</a>
+      <a href="category.html?group=nam">Đồ Nam</a>
+      <a href="category.html?group=doi" class="active">Đồ Đôi</a>
+      <a href="index.html#about-section">About</a>
+      <a href="index.html#faq-section">FAQ</a>
+      <a href="index.html#contact-section">Contact</a>
+    </nav>
+
+    <main class="container-body">
+      <section class="page-title-card">
+        <div>
+          <p class="section-tag">DANH MỤC</p>
+          <h1>Tất cả sản phẩm</h1>
+        </div>
+        <p class="section-note">
+          Khám phá bộ sưu tập theo nhóm hàng, khoảng giá và phong cách bạn yêu
+          thích.
+        </p>
+      </section>
+
+      <section class="content-layout">
+        <aside class="sidebar">
+          <div class="sidebar-card">
+            <h2>DANH MỤC</h2>
+            <div class="sidebar-links" id="catalogCategoryButtons">
+              <button
+                type="button"
+                class="sidebar-link active"
+                data-category-group="all"
+              >
+                Tất cả
+              </button>
+              <button
+                type="button"
+                class="sidebar-link"
+                data-category-group="nu"
+              >
+                Đồ nữ
+              </button>
+              <button
+                type="button"
+                class="sidebar-link"
+                data-category-group="nam"
+              >
+                Đồ nam
+              </button>
+              <button
+                type="button"
+                class="sidebar-link"
+                data-category-group="doi"
+              >
+                Đồ đôi
+              </button>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <h2>LỌC GIÁ</h2>
+            <input
+              id="catalogPriceRange"
+              class="price-range"
+              type="range"
+              min="200000"
+              max="700000"
+              step="10000"
+              value="700000"
+            />
+            <div class="price-range-values">
+              <span>200.000đ</span>
+              <strong id="catalogPriceValue">700.000đ</strong>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <h2>TÙY CHỌN</h2>
+            <label class="check-row">
+              <input id="favoriteOnlyToggle" type="checkbox" />
+              <span>Chỉ xem sản phẩm yêu thích</span>
+            </label>
+            <button
+              id="resetCatalogFilters"
+              class="small-action secondary-action"
+              type="button"
+            >
+              Đặt lại bộ lọc
+            </button>
+          </div>
+        </aside>
+
+        <div class="main-content">
+          <section class="product-section">
+            <div class="section-head">
+              <div>
+                <p class="section-tag">SẢN PHẨM</p>
+                <h2>Danh mục sản phẩm</h2>
+              </div>
+              <div class="toolbar-actions">
+                <label for="catalogSort" class="sort-label">Sắp xếp</label>
+                <select id="catalogSort" class="sort-select">
+                  <option value="featured">Nổi bật</option>
+                  <option value="price-asc">Giá tăng dần</option>
+                  <option value="price-desc">Giá giảm dần</option>
+                  <option value="sold-desc">Bán chạy</option>
+                  <option value="name-asc">Tên A-Z</option>
+                </select>
+              </div>
+            </div>
+
+            <p id="catalogSummary" class="section-note"></p>
+            <div id="catalogProducts" class="product-grid"></div>
+            <div id="catalogEmpty" class="empty-state hidden">
+              <h3>Không tìm thấy sản phẩm phù hợp</h3>
+              <p>
+                Hãy thử thay đổi từ khóa tìm kiếm hoặc bộ lọc ở cột bên trái.
+              </p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

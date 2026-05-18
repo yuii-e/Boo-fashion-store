@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOO Official Store</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/data/store-data.js" defer></script>
+  <script src="assets/js/core/helpers.js" defer></script>
+  <script src="assets/js/core/storage.js" defer></script>
+  <script src="assets/js/core/renderers.js" defer></script>
+  <script src="assets/js/core/shared.js" defer></script>
+  <script src="assets/js/pages/home.js" defer></script>
+  <script src="assets/js/pages/category.js" defer></script>
+  <script src="assets/js/pages/detail.js" defer></script>
+  <script src="assets/js/pages/cart.js" defer></script>
+  <script src="assets/js/pages/checkout.js" defer></script>
+  <script src="assets/js/pages/chat.js" defer></script>
+  <script src="assets/js/main.js" defer></script> 
+</head>
+<body data-page="home">
+  <div class="top-bar">
+    <div class="top-info">
+      <a href="tel:0338271324">☎ 0338271324</a>
+      <a href="mailto:2024060532@dntu.edu.vn">✉ 2024060532@dntu.edu.vn</a>
+      <span>📍 TP. Biên Hòa</span>
+    </div>
+    <div class="top-info right">
+      <span>₫ VND</span>
+      <span>👤 Tài khoản</span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="logo">
+      <a href="index.html">BOO<span>.</span></a>
+    </div>
+    
+    <div class="search-form">
+
+  <select id="chonsp" aria-label="Chọn sản phẩm">
+    <option value="">Danh mục</option>
+    <option value="aosomi.html">Áo sơ mi</option>
+    <option value="vay.html">Váy</option>
+    <option value="quan.html">Quần</option>
+  </select>
+
+  <input
+    type="search"
+    id="searchInput"
+    placeholder="Tìm sản phẩm..."
+    aria-label="Tìm sản phẩm"
+  >
+
+  <button type="button" onclick="timTrang()">
+    Tìm kiếm
+  </button>
+
+</div>
+
+    <div class="header-icons">
+      <a class="icon-box" href="category.html?view=favorites">
+        <span class="icon-symbol">♡</span>
+        <span class="icon-count" data-favorite-count>0</span>
+        <span class="icon-text">Yêu thích</span>
+      </a>
+      <a class="icon-box" href="gio-hang.html">
+        <span class="icon-symbol">🛒</span>
+        <span class="icon-count" data-cart-count>0</span>
+        <span class="icon-text">Giỏ hàng</span>
+      </a>
+    </div>
+  </header>
+
+  <nav class="navigation">
+    <a href="index.html">Trang Chủ</a>
+    <a href="category.html?group=nu">Đồ Nữ</a>
+    <a href="category.html?group=nam">Đồ Nam</a>
+    <a href="category.html?group=doi">Đồ Đôi</a>
+    <a href="about.html">About</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main class="container-body">
+    <section class="shop-container">
+      <div class="shop-box">
+        <div class="shop-profile">
+          <img class="shop-logo" src="assets/images/ui/shop-avatar.jpg" alt="BOO Store">
+          <div class="shop-info">
+            <h1>BOO OFFICIAL STORE <span class="verified-badge">✔</span></h1>
+            <p class="online-status">● Đang hoạt động</p>
+          </div>
+        </div>
+        <button id="followBtn" class="follow-btn" type="button">+ THEO DÕI</button>
+      </div>
+      <div class="shop-stats">
+        <div class="stat-item">
+          <strong>56,6k</strong>
+          <span>Đánh giá</span>
+        </div>
+        <div class="stat-item">
+          <strong>275</strong>
+          <span>Sản phẩm</span>
+        </div>
+        <div class="stat-item">
+          <strong>327,6k</strong>
+          <span>Người theo dõi</span>
+        </div>
+        <div class="stat-item">
+          <strong>4.9/5</strong>
+          <span>Phản hồi</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-layout">
+      <aside class="sidebar">
+        <div class="sidebar-card">
+          <h2>DANH MỤC</h2>
+          <div class="sidebar-links" id="homeCategoryButtons">
+            <button type="button" class="sidebar-link active" data-home-group="all">Tất cả sản phẩm</button>
+            <button type="button" class="sidebar-link" data-home-group="nu">Đồ nữ</button>
+            <button type="button" class="sidebar-link" data-home-group="nam">Đồ nam</button>
+            <button type="button" class="sidebar-link" data-home-group="doi">Đồ đôi</button>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <h2>LỌC GIÁ</h2>
+          <input id="homePriceRange" class="price-range" type="range" min="200000" max="700000" step="10000" value="700000">
+          <div class="price-range-values">
+            <span>200.000đ</span>
+            <strong id="homePriceValue">700.000đ</strong>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <h2>HỖ TRỢ NHANH</h2>
+          <p>Cần tư vấn size hoặc phối đồ? Bạn có thể nhắn shop để được hỗ trợ nhanh hơn.</p>
+          <a class="small-action" href="chat-shop.html">Mở khung chat</a>
+        </div>
+      </aside>
+
+      <div class="main-content">
+        <section class="banner-card">
+          <div class="banner-media">
+            <video id="homeBannerVideo" poster="assets/images/ui/hero-poster.jpg" muted loop playsinline>
+              <source src="assets/videos/home-banner-01.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="banner-content">
+            <p class="banner-label">Bộ sưu tập mới</p>
+            <h2>Khám phá những thiết kế dễ mặc, hiện đại và phù hợp cho nhiều phong cách mỗi ngày.</h2>
+            <p id="bannerStatus">Video đang sẵn sàng phát. Bạn có thể xem nhanh các gợi ý nổi bật của cửa hàng.</p>
+            <div class="banner-actions">
+              <button id="playBannerBtn" class="banner-btn" type="button">▶ Play</button>
+              <button id="stopBannerBtn" class="banner-btn secondary" type="button">■ Stop</button>
+              <button id="switchBannerBtn" class="banner-btn secondary" type="button">Đổi mẫu</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="product-section">
+          <div class="section-head">
+            <div>
+              <p class="section-tag">SẢN PHẨM NỔI BẬT</p>
+              <h2>Sản phẩm nổi bật</h2>
+            </div>
+            <p id="homeFilterSummary" class="section-note">Hiển thị các sản phẩm theo bộ lọc bạn chọn.</p>
+          </div>
+          <div id="homeFeaturedProducts" class="product-grid"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function timTrang() {
+      var selectBox = document.getElementById("chonsp");
+      var url = selectBox.value;
+      if (url) {
+        window.location.href = url;
+      } else {
+        alert("Vui lòng chọn một loại sản phẩm để tìm kiếm!");
+      }
+    }
+  </script>
+</body>
+</html>

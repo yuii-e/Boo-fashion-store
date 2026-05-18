@@ -1,0 +1,1224 @@
+/* ==========================================================================
+   1. Reset cơ bản và vùng bao ngoài
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  color: #222;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   KHUNG CONTAINER CHUNG
+   Áp dụng cho:
+   - top bar
+   - header
+   - menu navigation
+   - nội dung chính
+   ========================================================================== */
+.top-bar,
+.header,
+.navigation,
+.container-body {
+  /* 
+     width:
+     - Giới hạn tối đa 1220px
+     - Màn hình nhỏ sẽ tự co lại
+     - calc(100% - 32px):
+       chừa 16px mỗi bên
+  */
+  width: min(1220px, calc(100% - 32px));
+  /* 
+     Canh giữa layout
+     tương đương:
+     margin-left: auto;
+     margin-right: auto;
+  */
+  margin-inline: auto;
+}
+/* ==========================================================================
+   2. KHUNG TRÊN CÙNG
+   ========================================================================== */
+.top-bar {
+  background: #111;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 18px;
+  font-size: 14px;
+}
+
+.top-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+}
+
+.top-info.right {
+  justify-content: flex-end;
+}
+/* ==========================================================================
+   3. HEADER
+   ========================================================================== */
+.header {
+  background: #15161d;
+  padding: 26px 18px;
+  /* Dùng grid để chia layout */
+
+  display: grid;
+  /* logo | search | icon */
+   /* 
+    Chia 3 cột:
+    180px = logo
+    1fr    = ô search tự giãn
+    auto   = icon tự theo nội dung
+  */
+  grid-template-columns: 180px 1fr auto;
+  align-items: center;
+  gap: 24px;
+}
+
+.logo a {
+  color: #fff;
+  font-size: 58px;
+  font-weight: 800;
+}
+
+.logo span {
+  color: #d10024;
+}
+
+.search-form {
+  background: #fff;
+  border-radius: 999px;
+  display: grid;
+ /* 
+    Chia 3 cột:
+    170px = select
+    1fr   = input search
+    140px = button
+  */
+  grid-template-columns: 170px 1fr 140px;
+}
+
+.search-form select,
+.search-form input {
+  border: 0;
+  /* Xóa viền xanh khi click */
+  outline: 0;
+  padding: 16px 18px;
+}
+
+.search-form select {
+  /* Đường ngăn giữa select và input */
+  border-right: 1px solid #e5e5e5;
+}
+
+.search-form button {
+  border: 0;
+  background: #d10024;
+  color: #fff;
+  font-weight: 700;
+    /* Hover hiện bàn tay */
+  cursor: pointer;
+}
+
+.header-icons {
+  display: flex;
+  gap: 26px;
+}
+
+.icon-box {
+    /* Làm mốc cho icon-count absolute */
+  position: relative;
+  min-width: 70px;
+  color: #fff;
+  text-align: center;
+}
+
+.icon-symbol {
+  display: block;
+  font-size: 28px;
+    /* Chiều cao dòng */
+  line-height: 1;
+}
+
+.icon-text {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.icon-count {
+    /* Định vị tuyệt đối */
+  position: absolute;
+  top: -8px;
+  right: 8px;
+  min-width: 22px;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: #d10024;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.navigation {
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 18px;
+  border-bottom: 3px solid #d10024;
+  margin-bottom: 32px;
+}
+
+.navigation a {
+  font-size: 15px;
+  font-weight: 700;
+  padding: 8px 10px;
+}
+
+.navigation a.active,
+.navigation a:hover {
+  color: #d10024;
+}
+
+.container-body {
+  padding-bottom: 40px;
+}
+
+/* ==========================================================================
+   2. Khối giao diện dùng chung: thẻ, card, nút
+   ========================================================================== */
+
+.shop-container,
+.sidebar-card,
+.banner-card,
+.product-section,
+.info-section,
+.page-title-card,
+.detail-layout,
+.summary-card,
+.checkout-form,
+.chat-card,
+.chat-side-card,
+.cart-item,
+.product-detail-extra,
+.store-note-card,
+.empty-state {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.shop-container {
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.shop-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 30px;
+}
+
+.shop-profile {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.shop-logo {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #d10024;
+}
+
+.shop-info h1,
+.page-title-card h1,
+.detail-info h1 {
+  margin: 0;
+}
+
+.shop-info h1 {
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.verified-badge {
+  color: #6f5cff;
+  font-weight: 700;
+}
+
+.online-status {
+  margin: 8px 0 0;
+  color: #24b33d;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.follow-btn,
+.main-btn,
+.sub-btn,
+.banner-btn,
+.small-action,
+.product-action-btn,
+.detail-action-btn,
+.quick-question,
+.chat-form button,
+.contact-form button {
+  border: 0;
+  cursor: pointer;
+  transition: 0.2s ease;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.follow-btn,
+.main-btn,
+.banner-btn,
+.chat-form button,
+.contact-form button {
+  background: #d10024;
+  color: #fff;
+  font-weight: 700;
+}
+
+.follow-btn {
+  padding: 16px 28px;
+  border-radius: 10px;
+}
+
+.follow-btn.active {
+  background: #111;
+}
+
+/* ==========================================================================
+   3. Trang chủ: shop info, sidebar, banner, danh sách sản phẩm
+   ========================================================================== */
+
+.shop-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid #ededed;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 24px 12px;
+}
+
+.stat-item strong {
+  display: block;
+  color: #d10024;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.stat-item span {
+  font-size: 16px;
+}
+
+.content-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 15px;
+}
+
+.sidebar {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.sidebar-card {
+  padding: 24px;
+}
+
+.sidebar-card h2,
+.summary-card h2,
+.chat-side-card h2,
+.checkout-form h2,
+.product-section h2,
+.info-section h2 {
+  margin: 0 0 18px;
+  font-size: 18px;
+  color: #111;
+  padding-left: 12px;
+  border-left: 4px solid #d10024;
+}
+
+.sidebar-links {
+  display: grid;
+}
+
+.sidebar-link {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #ececec;
+  text-align: left;
+  padding: 14px 0;
+  cursor: pointer;
+  color: #333;
+}
+
+.sidebar-link.active,
+.sidebar-link:hover {
+  color: #d10024;
+  font-weight: 700;
+}
+
+.sidebar-card p,
+.section-note,
+.product-card p,
+.review-meta,
+.store-note-card p,
+.faq-list p,
+.about-card p,
+.empty-state p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.price-range {
+  width: 100%;
+  accent-color: #9d5cc3;
+}
+
+.price-range-values {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  font-weight: 700;
+}
+
+.price-range-values strong {
+  color: #d10024;
+}
+
+.small-action,
+.sub-btn,
+.product-action-btn.secondary,
+.detail-action-btn.secondary,
+.secondary-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.small-action,
+.sub-btn,
+.product-action-btn.secondary,
+.detail-action-btn.secondary,
+.secondary-action {
+  background: #fff;
+  color: #111;
+  border: 1px solid #d9d9d9;
+}
+
+.sub-btn.full {
+  margin-top: 10px;
+}
+
+.small-action:hover,
+.sub-btn:hover,
+.product-action-btn.secondary:hover,
+.detail-action-btn.secondary:hover,
+.secondary-action:hover {
+  color: #d10024;
+  border-color: #d10024;
+}
+
+.main-content {
+  display: grid;
+  gap: 24px;
+}
+
+.banner-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  gap: 20px;
+  padding: 18px;
+}
+
+.banner-media {
+  min-height: 300px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #eee;
+}
+
+.banner-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.banner-label,
+.section-tag,
+.product-code,
+.review-stars {
+  color: #d10024;
+}
+
+.banner-label,
+.section-tag,
+.product-code {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.banner-content h2,
+.product-section h2,
+.info-section h2,
+.page-title-card h1,
+.detail-info h1 {
+  font-size: 22px;
+  margin: 0 0 14px;
+}
+
+.banner-actions,
+.product-actions,
+.detail-actions,
+.detail-service-list,
+.toolbar-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.banner-btn,
+.main-btn,
+.chat-form button,
+.contact-form button {
+  padding: 13px 18px;
+  border-radius: 10px;
+}
+
+.banner-btn.secondary,
+.product-action-btn.secondary,
+.detail-action-btn.secondary {
+  background: #f7f7f7;
+  color: #111;
+}
+
+.detail-action-btn.secondary.active,
+.product-action-btn.secondary.active {
+  border: 1px solid #d10024;
+  color: #d10024;
+  background: #fff4f6;
+}
+
+.banner-btn:hover,
+.main-btn:hover,
+.chat-form button:hover,
+.contact-form button:hover,
+.product-action-btn.primary:hover,
+.detail-action-btn.primary:hover {
+  background: #a8001d;
+}
+
+.page-title-card,
+.product-section,
+.info-section,
+.product-detail-extra,
+.store-note-card {
+  padding: 26px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-end;
+  margin-bottom: 18px;
+}
+
+.section-head h2,
+.page-title-card h1 {
+  color: #d10024;
+  text-transform: uppercase;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  border: 1px solid #ebebeb;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  position: relative;
+}
+
+.product-thumb-wrap {
+  position: relative;
+}
+
+.product-thumb {
+  display: block;
+  background: #f8f8f8;
+}
+
+.product-thumb img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.product-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #d10024;
+  color: #fff;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.95);
+  color: #555;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.favorite-btn.active {
+  color: #d10024;
+}
+
+.product-content {
+  padding: 18px;
+}
+
+.product-title {
+  margin: 8px 0 10px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #666;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.price-current {
+  color: #d10024;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.price-old {
+  color: #9b9b9b;
+  text-decoration: line-through;
+}
+
+.product-actions {
+  margin-top: 12px;
+}
+
+.product-action-btn,
+.detail-action-btn {
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+
+.product-action-btn.primary,
+.detail-action-btn.primary,
+.main-btn.full {
+  background: #d10024;
+  color: #fff;
+}
+
+.full {
+  width: 100%;
+}
+
+.about-grid,
+.detail-service-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.about-card,
+.service-item {
+  padding: 20px;
+  border-radius: 14px;
+  background: #f9f9f9;
+}
+
+.about-card h3,
+.service-item h3 {
+  margin-top: 0;
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.faq-list details {
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: #fbfbfb;
+}
+
+.faq-list summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.contact-form {
+  display: grid;
+  gap: 14px;
+}
+
+.contact-form input,
+.contact-form textarea,
+.sort-select,
+.checkout-form input,
+.checkout-form select,
+.checkout-form textarea,
+.chat-form input,
+.qty-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  outline: 0;
+}
+
+.form-message {
+  margin: 12px 0 0;
+  color: #0e8f2a;
+  font-weight: 700;
+}
+
+.sort-label {
+  font-size: 14px;
+  color: #666;
+}
+
+/* ==========================================================================
+   4. Trang chi tiết sản phẩm
+   ========================================================================== */
+
+.detail-layout {
+  padding: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 430px);
+  gap: 28px;
+  margin: 10px 0 20px 0;
+}
+
+.detail-gallery {
+  display: grid;
+  gap: 16px;
+}
+
+.detail-main-image {
+  border: 1px solid #ececec;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+.detail-main-image img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.thumb-btn {
+  padding: 0;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+}
+
+.thumb-btn.active {
+  border-color: #d10024;
+}
+
+.thumb-btn img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.detail-info {
+  display: grid;
+  gap: 14px;
+}
+
+.detail-info h1 {
+  color: #111;
+}
+
+.detail-price-row {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.detail-sub {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  color: #666;
+  font-size: 14px;
+}
+
+.option-group {
+  display: grid;
+  gap: 10px;
+}
+
+.option-list {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.option-btn {
+  padding: 10px 16px;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.option-btn.active {
+  background: #fff4f6;
+  border-color: #d10024;
+  color: #d10024;
+  font-weight: 700;
+}
+
+.qty-box {
+  max-width: 130px;
+}
+
+.detail-rating {
+  font-size: 15px;
+  color: #666;
+}
+
+.store-note-card {
+  margin: 24px 0;
+}
+
+.cart-layout,
+.checkout-layout,
+.chat-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 750px;
+  gap: 24px;
+  margin-top: 15px;
+}
+
+.cart-items,
+.checkout-items {
+  display: grid;
+  gap: 18px;
+}
+
+.cart-item {
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 18px;
+}
+
+.cart-item img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.cart-item h3 {
+  margin: 0 0 8px;
+}
+
+.cart-item p {
+  margin: 6px 0;
+  color: #666;
+}
+
+.summary-card,
+.checkout-form,
+.chat-card,
+.chat-side-card {
+  padding: 24px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #ececec;
+}
+
+.summary-row.total {
+  color: #d10024;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   5. Trang thanh toán, giỏ hàng, chat
+   ========================================================================== */
+
+.checkout-form .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.checkout-form label {
+  display: grid;
+  gap: 8px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.checkout-item {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.checkout-item img {
+  width: 72px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.chat-side-card {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.quick-question-list {
+  display: grid;
+  gap: 10px;
+}
+
+.quick-question {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+
+.quick-question:hover {
+  border-color: #d10024;
+  color: #d10024;
+}
+
+.chat-messages {
+  min-height: max-content;
+  display: grid;
+  gap: 12px;
+}
+
+.chat-bubble {
+  max-width: 78%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  line-height: 1.6;
+}
+
+.chat-bubble.shop {
+  background: #f3f3f3;
+}
+
+.chat-bubble.customer {
+  background: #d10024;
+  color: #fff;
+  margin-left: auto;
+}
+
+.chat-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.review-list {
+  display: grid;
+  gap: 14px;
+}
+
+.review-item {
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.review-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.empty-state {
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.check-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+/* ==========================================================================
+   6. Responsive
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .header {
+    /* 
+      Logo | Search | Icon
+    */
+    grid-template-columns: 110px 1fr auto;
+    gap: 12px;
+    align-items: center;
+  }
+  .logo a {
+    font-size: 36px;
+  }
+  /* =========================
+     SEARCH
+     ========================= */
+  .search-form {
+
+    /* Thu nhỏ search */
+    grid-template-columns: 100px 1fr 90px;
+  }
+  .search-form select,
+  .search-form input,
+  .search-form button {
+    padding: 12px;
+    font-size: 14px;
+  }
+  /* =========================
+     ICON
+     ========================= */
+  .header-icons {
+    gap: 12px;
+  }
+  .icon-box {
+    min-width: 55px;
+  }
+  .icon-symbol {
+    font-size: 22px;
+  }
+  .icon-text {
+    font-size: 12px;
+  }
+
+  .icon-count {
+    right: 0;
+  }
+  /* =========================
+     CÁC LAYOUT KHÁC
+     ========================= */
+
+  .banner-card,
+  .content-layout,
+  .detail-layout,
+  .cart-layout,
+  .checkout-layout,
+  .chat-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .header-icons {
+    justify-content: flex-start;
+  }
+
+  .product-grid,
+  .about-grid,
+  .detail-service-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .top-bar,
+  .header,
+  .navigation,
+  .container-body {
+    width: min(calc(100% - 20px), 1220px);
+  }
+
+  .top-bar,
+  .header,
+  .shop-box,
+  .section-head,
+  .chat-form,
+  .cart-item,
+  .checkout-form .form-grid,
+  .search-form {
+    display: grid;
+  }
+
+  .top-bar,
+  .header,
+  .shop-box,
+  .section-head,
+  .toolbar-actions,
+  .product-actions,
+  .detail-actions {
+    gap: 14px;
+  }
+
+  .header {
+    padding: 20px 14px;
+    grid-template-columns: 1fr;
+
+  }
+
+  .logo a {
+    font-size: 48px;
+  }
+
+    /* =========================
+     SEARCH MOBILE
+     ========================= */
+
+  .search-form {
+    /* 
+      Giữ layout giống PC:
+      select | input | button
+    */
+    grid-template-columns: 25% 1fr 22%;
+    border-radius: 999px;
+    width: 100%;
+  }
+
+  .search-form select,
+  .search-form input,
+  .search-form button {
+    padding: 10px;
+    font-size: 13px;
+    min-width: 0;
+
+  }
+
+  .product-grid,
+  .about-grid,
+  .detail-service-list,
+  .shop-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .thumb-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .chat-bubble {
+    max-width: 100%;
+  }
+}
+

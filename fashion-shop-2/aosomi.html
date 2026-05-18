@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+<meta charset="UTF-8">
+
+<title>Áo sơ mi</title>
+
+<style>
+
+/* BODY */
+
+body{
+    font-family:Arial;
+    background:#f5f5f5;
+    padding:30px;
+}
+
+/* NÚT QUAY LẠI */
+
+.back{
+    display:inline-block;
+    margin-bottom:30px;
+    background:#15161d;
+    color:white;
+    padding:10px 20px;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+/* TIÊU ĐỀ */
+
+h1{
+    color:#d10024;
+    text-align:center;
+    margin-bottom:40px;
+}
+
+/* DANH SÁCH */
+
+.product-container{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+/* CARD */
+
+.product-item{
+    width:250px;
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+/* HÌNH */
+
+.product-item img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* GIÁ */
+
+.price-new{
+    color:red;
+    font-weight:bold;
+}
+
+.price-old{
+    text-decoration:line-through;
+    color:gray;
+    margin-left:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- QUAY LẠI -->
+
+<a href="index.html" class="back">
+    ← Quay lại trang chủ
+</a>
+
+<!-- TIÊU ĐỀ -->
+
+<h1>ÁO SƠ MI</h1>
+
+<!-- SẢN PHẨM -->
+
+<div class="product-container">
+
+    <!-- SẢN PHẨM 1 -->
+
+    <div class="product-item">
+
+        <img src="assets/images/products/nu/ao-so-mi-boo-001-main.jpg">
+
+        <p>
+            Áo sơ mi nữ dài tay kẻ sọc kèm cà vạt
+        </p>
+
+        <div>
+
+            <span class="price-new">
+                139.000đ
+            </span>
+
+            <span class="price-old">
+                250.000đ
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- SẢN PHẨM 2 -->
+
+    <div class="product-item">
+
+        <img src="assets/images/products/nam/ao_somi.jpg">
+
+        <p>
+            Áo sơ mi nam
+        </p>
+
+        <div>
+
+            <span class="price-new">
+                108.000đ
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

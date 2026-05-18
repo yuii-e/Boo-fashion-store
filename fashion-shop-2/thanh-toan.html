@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh toán | BOO Official Store</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/data/store-data.js" defer></script>
+  <script src="assets/js/core/helpers.js" defer></script>
+  <script src="assets/js/core/storage.js" defer></script>
+  <script src="assets/js/core/renderers.js" defer></script>
+  <script src="assets/js/core/shared.js" defer></script>
+  <script src="assets/js/pages/home.js" defer></script>
+  <script src="assets/js/pages/category.js" defer></script>
+  <script src="assets/js/pages/detail.js" defer></script>
+  <script src="assets/js/pages/cart.js" defer></script>
+  <script src="assets/js/pages/checkout.js" defer></script>
+  <script src="assets/js/pages/chat.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body data-page="checkout">
+  <div class="top-bar">
+    <div class="top-info">
+      <a href="tel:0338271324">☎ 0338271324</a>
+      <a href="mailto:2024060532@dntu.edu.vn">✉ 2024060532@dntu.edu.vn</a>
+      <span>📍 TP. Biên Hòa</span>
+    </div>
+    <div class="top-info right">
+      <span>₫ VND</span>
+      <span>👤 Tài khoản</span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="logo">
+      <a href="index.html">BOO<span>.</span></a>
+    </div>
+
+    <form class="search-form" action="category.html">
+      <select name="group" aria-label="Chọn danh mục">
+        <option value="all">Tất cả</option>
+        <option value="nu">Đồ nữ</option>
+        <option value="nam">Đồ nam</option>
+        <option value="doi">Đồ đôi</option>
+      </select>
+      <input type="search" name="search" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm">
+      <button type="submit">Tìm kiếm</button>
+    </form>
+
+    <div class="header-icons">
+      <a class="icon-box" href="category.html?view=favorites">
+        <span class="icon-symbol">♡</span>
+        <span class="icon-count" data-favorite-count>0</span>
+        <span class="icon-text">Yêu thích</span>
+      </a>
+      <a class="icon-box" href="gio-hang.html">
+        <span class="icon-symbol">🛒</span>
+        <span class="icon-count" data-cart-count>0</span>
+        <span class="icon-text">Giỏ hàng</span>
+      </a>
+    </div>
+  </header>
+
+  <nav class="navigation">
+    <a href="index.html">Trang Chủ</a>
+    <a href="category.html?group=nu">Đồ Nữ</a>
+    <a href="category.html?group=nam">Đồ Nam</a>
+    <a href="category.html?group=doi">Đồ Đôi</a>
+    <a href="index.html#about-section">About</a>
+    <a href="index.html#faq-section">FAQ</a>
+    <a href="index.html#contact-section">Contact</a>
+  </nav>
+
+  <main class="container-body">
+    <section class="page-title-card">
+      <div>
+        <p class="section-tag">THANH TOÁN</p>
+        <h1>Hoàn tất thông tin nhận hàng</h1>
+      </div>
+      <p class="section-note">Điền đầy đủ thông tin để cửa hàng chuẩn bị đơn hàng và giao đến bạn nhanh nhất.</p>
+    </section>
+
+    <section class="checkout-layout">
+      <form id="checkoutForm" class="checkout-form">
+        <div class="form-grid">
+          <label>
+            Họ và tên
+            <input type="text" name="customerName" required>
+          </label>
+          <label>
+            Số điện thoại
+            <input type="tel" name="phone" required pattern="^(0|\\+84)[0-9]{9,10}$">
+          </label>
+          <label class="full-width">
+            Địa chỉ nhận hàng
+            <input type="text" name="address" required>
+          </label>
+          <label>
+            Phương thức thanh toán
+            <select name="paymentMethod">
+              <option value="COD">Thanh toán khi nhận hàng</option>
+              <option value="Banking">Chuyển khoản</option>
+            </select>
+          </label>
+          <label>
+            Mã giảm giá
+            <input type="text" name="coupon" placeholder="Ví dụ: BASIC10">
+          </label>
+          <label class="full-width">
+            Ghi chú
+            <textarea name="note" rows="4" placeholder="Gọi trước khi giao, giao giờ hành chính..."></textarea>
+          </label>
+        </div>
+        <button class="main-btn" type="submit">Xác nhận đặt hàng</button>
+        <p id="checkoutMessage" class="form-message"></p>
+      </form>
+
+      <aside class="summary-card">
+        <h2>Đơn hàng của bạn</h2>
+        <div id="checkoutItems" class="checkout-items"></div>
+        <div class="summary-row">
+          <span>Tạm tính</span>
+          <strong id="checkoutSubtotal">0đ</strong>
+        </div>
+        <div class="summary-row">
+          <span>Phí vận chuyển</span>
+          <strong id="checkoutShipping">0đ</strong>
+        </div>
+        <div class="summary-row total">
+          <span>Tổng cộng</span>
+          <strong id="checkoutTotal">0đ</strong>
+        </div>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>
